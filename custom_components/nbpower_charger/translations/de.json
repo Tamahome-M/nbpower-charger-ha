@@ -1,0 +1,54 @@
+{
+    "config": {
+        "flow_title": "{name}",
+        "step": {
+            "bluetooth_confirm": {
+                "title": "NBPower-Ladegerät hinzufügen",
+                "description": "Gerät **{name}** gefunden\n\nMAC-Adresse: `{mac}`\n\nBestätige, um es zu Home Assistant hinzuzufügen.",
+                "data": {
+                    "name": "Gerätename",
+                    "scan_interval": "Abfrageintervall (Sekunden)",
+                    "password": "Gerätepasswort (PIN)"
+                }
+            },
+            "pick_device": {
+                "title": "Ladegerät auswählen",
+                "description": "In der Nähe wurden NBPower-Geräte gefunden. Wähle eines aus oder gib eine MAC-Adresse manuell ein.",
+                "data": {
+                    "mac": "Gerät"
+                }
+            },
+            "manual": {
+                "title": "NBPower-Ladegerät manuell hinzufügen",
+                "description": "Gib die MAC-Adresse deines Ladegeräts ein. Du findest sie in der NBPowen-App oder über nRF Connect.",
+                "data": {
+                    "mac": "MAC-Adresse (XX:XX:XX:XX:XX:XX)",
+                    "name": "Gerätename",
+                    "scan_interval": "Abfrageintervall (Sekunden)",
+                    "password": "Gerätepasswort (PIN)"
+                }
+            }
+        },
+        "error": {
+            "cannot_connect": "Verbindung fehlgeschlagen. Prüfe die MAC-Adresse und ob das Ladegerät eingeschaltet ist.",
+            "invalid_mac": "Ungültiges Format der MAC-Adresse. Beispiel: AA:BB:CC:DD:EE:FF",
+            "no_devices_found": "Keine Geräte gefunden.",
+            "unknown": "Unbekannter Fehler."
+        },
+        "abort": {
+            "already_configured": "Dieses Gerät ist bereits eingerichtet."
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "title": "Einstellungen für das NBPower-Ladegerät",
+                "data": {
+                    "scan_interval": "Abfrageintervall (Sekunden)",
+                    "max_amps": "Voreingestellter maximaler Ladestrom (A)",
+                    "password": "Gerätepasswort (PIN)"
+                }
+            }
+        }
+    }
+}
